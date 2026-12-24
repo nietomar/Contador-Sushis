@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="34dp"
+    android:height="34dp"
+    android:viewportWidth="34"
+    android:viewportHeight="34">
+    <path
+        android:pathData="M2.83 9.92 L9.08 3.67 C9.34 3.4 9.66 3.19 10 3.05 C10.35 2.91 10.72 2.83 11.09 2.83 H22.91 C23.28 2.83 23.65 2.91 24 3.05 C24.34 3.19 24.66 3.4 24.92 3.67 L31.17 9.92"
+        android:strokeColor="#FFFDFCF7"
+        android:strokeWidth="3.19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M5.67 17 V28.33 C5.67 29.08 5.97 29.81 6.5 30.34 C7.03 30.87 7.75 31.17 8.5 31.17 H25.5 C26.25 31.17 26.97 30.87 27.5 30.34 C28.03 29.81 28.33 29.08 28.33 28.33 V17"
+        android:strokeColor="#FFFDFCF7"
+        android:strokeWidth="3.19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M21.25 31.17 V25.5 C21.25 24.75 20.95 24.03 20.42 23.5 C19.89 22.97 19.17 22.67 18.42 22.67 H15.58 C14.83 22.67 14.11 22.97 13.58 23.5 C13.05 24.03 12.75 24.75 12.75 25.5 V31.17"
+        android:strokeColor="#FFFDFCF7"
+        android:strokeWidth="3.19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M2.83 9.92 H31.17"
+        android:strokeColor="#FFFDFCF7"
+        android:strokeWidth="3.19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M31.17 9.92 V14.17 C31.17 14.92 30.87 15.64 30.34 16.17 C29.81 16.7 29.08 17 28.33 17 C27.51 16.95 26.72 16.64 26.08 16.11 C25.91 15.99 25.71 15.92 25.5 15.92 C25.29 15.92 25.09 15.99 24.92 16.11 C24.28 16.64 23.49 16.95 22.67 17 C21.84 16.95 21.05 16.64 20.41 16.11 C20.25 15.99 20.04 15.92 19.83 15.92 C19.62 15.92 19.42 15.99 19.25 16.11 C18.62 16.64 17.83 16.95 17 17 C16.17 16.95 15.38 16.64 14.75 16.11 C14.58 15.99 14.38 15.92 14.17 15.92 C13.96 15.92 13.75 15.99 13.59 16.11 C12.95 16.64 12.16 16.95 11.33 17 C10.51 16.95 9.72 16.64 9.08 16.11 C8.91 15.99 8.71 15.92 8.5 15.92 C8.29 15.92 8.09 15.99 7.92 16.11 C7.28 16.64 6.49 16.95 5.67 17 C4.92 17 4.19 16.7 3.66 16.17 C3.13 15.64 2.83 14.92 2.83 14.17 V9.92"
+        android:strokeColor="#FFFDFCF7"
+        android:strokeWidth="3.19"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Solo se ve un instante al abrir la app; el resto del tema está en ui/theme. -->
+    <style name="Theme.ContadorSushis" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/wasabi</item>
+    </style>
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Contador de sushis</string>
+
+    <!-- Comunes -->
+    <string name="action_back">Volver</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_yes">Sí</string>
+    <string name="action_no">No</string>
+    <string name="record_badge">RÉCORD</string>
+    <plurals name="coins_description">
+        <item quantity="one">%d moneda</item>
+        <item quantity="many">%d monedas</item>
+        <item quantity="other">%d monedas</item>
+    </plurals>
+
+    <!-- Contador -->
+    <string name="counter_add">Sumar 1 sushi</string>
+    <string name="counter_subtract">−1</string>
+    <string name="counter_subtract_description">Restar 1 sushi</string>
+    <string name="counter_reset">Reiniciar contador</string>
+    <string name="counter_reset_title">¿Estás seguro de que quieres reiniciar el contador?</string>
+    <string name="counter_reset_message">Tu cuenta actual se guardará en el historial.</string>
+
+    <!-- Historial -->
+    <string name="history_title">Historial</string>
+    <string name="history_empty_title">Aún no hay registros</string>
+    <string name="history_empty_message">Cuando reinicies el contador, tu cuenta aparecerá aquí.</string>
+    <string name="history_clear">Eliminar historial</string>
+    <string name="history_clear_title">¿Estás seguro de que quieres eliminar el historial?</string>
+    <string name="history_clear_message">Se borrarán todos los registros y no podrás recuperarlos.</string>
+    <string name="history_options">Opciones del registro de %1$d</string>
+    <string name="history_restore">Restaurar</string>
+    <string name="history_delete">Eliminar</string>
+    <string name="history_delete_title">¿Estás seguro de que quieres eliminar este registro?</string>
+    <string name="history_delete_message">%1$s, %2$s</string>
+    <plurals name="history_sushi_count">
+        <item quantity="one">%d sushi</item>
+        <item quantity="many">%d sushis</item>
+        <item quantity="other">%d sushis</item>
+    </plurals>
+
+    <!-- Tienda, inventario y monedas -->
+    <string name="store_title">Tienda</string>
+    <string name="inventory_title">Inventario</string>
+    <string name="coins_title">Monedas</string>
+    <string name="coins_coming_soon">Próximamente</string>
+    <string name="catalog_backgrounds">Colores de fondo</string>
+    <string name="catalog_sushis">Sushis</string>
+    <string name="item_unlocked">Desbloqueado</string>
+    <string name="item_use">Usar</string>
+    <string name="item_in_use">En uso</string>
+    <plurals name="store_missing_coins">
+        <item quantity="one">Te falta %d moneda</item>
+        <item quantity="many">Te faltan %d monedas</item>
+        <item quantity="other">Te faltan %d monedas</item>
+    </plurals>
+
+    <!-- Nombres de los artículos -->
+    <string name="background_wasabi">Wasabi</string>
+    <string name="background_jengibre">Jengibre</string>
+    <string name="background_yuzu">Yuzu</string>
+    <string name="background_ramune">Ramune</string>
+    <string name="background_taro">Taro</string>
+    <string name="background_miso">Miso</string>
+    <string name="sushi_salmon">Salmón</string>
+    <string name="sushi_pepino">Pepino</string>
+    <string name="sushi_tamago">Tamago</string>
+    <string name="sushi_atun">Atún</string>
+    <string name="sushi_aguacate">Aguacate</string>
+    <string name="sushi_ikura">Ikura</string>
+</resources>
