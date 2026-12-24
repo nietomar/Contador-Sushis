@@ -1,12 +1,16 @@
 package com.contadorsushis.fake
 
+import com.contadorsushis.domain.audio.SoundPlayer
 import com.contadorsushis.domain.model.Cosmetic
 import com.contadorsushis.domain.model.Counter
 import com.contadorsushis.domain.model.Equipment
 import com.contadorsushis.domain.model.HistoryRecord
+import com.contadorsushis.domain.model.Settings
+import com.contadorsushis.domain.model.SoundSkin
 import com.contadorsushis.domain.repository.CounterRepository
 import com.contadorsushis.domain.repository.HistoryRepository
 import com.contadorsushis.domain.repository.InventoryRepository
+import com.contadorsushis.domain.repository.SettingsRepository
 import com.contadorsushis.domain.repository.TransactionRunner
 import com.contadorsushis.domain.repository.WalletRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -56,6 +60,20 @@ class FakeInventoryRepository(vararg purchased: Cosmetic) : InventoryRepository 
     override suspend fun getEquipment() = equipment.value
     override suspend fun saveEquipment(equipment: Equipment) {
         this.equipment.value = equipment
+    }
+}
+
+class FakeSettingsRepository(initial: Settings = Settings()) : SettingsRepository {
+    override val settings = MutableStateFlow(initial)
+    override suspend fun saveVolume(volume: Float) = settings.update { it.copy(volume = volume) }
+    override suspend fun markTapHintSeen() = settings.update { it.copy(isTapHintSeen = true) }
+}
+
+/** Anota lo que se le pide reproducir. */
+class FakeSoundPlayer : SoundPlayer {
+    val played = mutableListOf<Pair<SoundSkin, Float>>()
+    override fun play(sound: SoundSkin, volume: Float) {
+        played += sound to volume
     }
 }
 

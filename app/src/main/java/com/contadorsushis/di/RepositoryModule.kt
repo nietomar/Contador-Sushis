@@ -1,5 +1,6 @@
 package com.contadorsushis.di
 
+import com.contadorsushis.data.repository.DataStoreSettingsRepository
 import com.contadorsushis.data.repository.RoomCounterRepository
 import com.contadorsushis.data.repository.RoomHistoryRepository
 import com.contadorsushis.data.repository.RoomInventoryRepository
@@ -8,6 +9,7 @@ import com.contadorsushis.data.repository.RoomWalletRepository
 import com.contadorsushis.domain.repository.CounterRepository
 import com.contadorsushis.domain.repository.HistoryRepository
 import com.contadorsushis.domain.repository.InventoryRepository
+import com.contadorsushis.domain.repository.SettingsRepository
 import com.contadorsushis.domain.repository.TransactionRunner
 import com.contadorsushis.domain.repository.WalletRepository
 import dagger.Binds
@@ -35,6 +37,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindInventoryRepository(implementation: RoomInventoryRepository): InventoryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(implementation: DataStoreSettingsRepository): SettingsRepository
 
     @Binds
     @Singleton

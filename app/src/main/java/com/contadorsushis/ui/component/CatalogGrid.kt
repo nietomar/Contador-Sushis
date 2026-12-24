@@ -41,31 +41,40 @@ import com.contadorsushis.domain.model.BackgroundSkin
 import com.contadorsushis.domain.model.Catalog
 import com.contadorsushis.domain.model.CatalogItem
 import com.contadorsushis.domain.model.Cosmetic
+import com.contadorsushis.domain.model.SoundSkin
 import com.contadorsushis.domain.model.SushiSkin
 import com.contadorsushis.ui.model.color
 import com.contadorsushis.ui.model.displayName
 import com.contadorsushis.ui.model.drawable
+import com.contadorsushis.ui.model.icon
 
-/** Cómo se presenta un artículo. La tienda usa los dos primeros y el inventario los dos últimos. */
+/**
+ * Cómo se presenta un artículo. [Unlocked] y [Usable] hacen lo mismo al tocarlos (ponerlo en uso);
+ * la tienda usa el primero para distinguir con una palomita lo que ya se compró.
+ */
 sealed interface TileStatus {
     data class ForSale(val price: Int) : TileStatus
     data object Unlocked : TileStatus
     data object Usable : TileStatus
     data object InUse : TileStatus
 
-    val isClickable: Boolean get() = this is ForSale || this is Usable
+    val isClickable: Boolean get() = this != InUse
 }
 
 private val TileShape = RoundedCornerShape(22.dp)
 private val SectionGap = 26.dp
 private val RowGap = 18.dp
 
-/** Cuadrícula con las secciones de fondos y sushis. */
+/** Deja libre la esquina donde va el botón de escuchar. */
+private val SoundIconPadding = PaddingValues(end = 18.dp, bottom = 18.dp)
+
+/** Cuadrícula con las secciones de fondos, sushis y sonidos. */
 @Composable
 fun CatalogGrid(
     catalog: Catalog,
     statusOf: (CatalogItem<Cosmetic>) -> TileStatus,
     onItemClick: (Cosmetic) -> Unit,
+    onPreviewClick: (SoundSkin) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val navigationBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -80,12 +89,21 @@ fun CatalogGrid(
         ),
         horizontalArrangement = Arrangement.spacedBy(13.dp),
     ) {
-        section(R.string.catalog_backgrounds, catalog.backgrounds, statusOf, onItemClick)
+        section(R.string.catalog_backgrounds, catalog.backgrounds, statusOf, onItemClick, onPreviewClick)
         section(
             title = R.string.catalog_sushis,
             items = catalog.sushis,
             statusOf = statusOf,
             onItemClick = onItemClick,
+            onPreviewClick = onPreviewClick,
+            titleModifier = Modifier.padding(top = SectionGap - RowGap),
+        )
+        section(
+            title = R.string.catalog_sounds,
+            items = catalog.sounds,
+            statusOf = statusOf,
+            onItemClick = onItemClick,
+            onPreviewClick = onPreviewClick,
             titleModifier = Modifier.padding(top = SectionGap - RowGap),
         )
     }
@@ -96,6 +114,7 @@ private fun LazyGridScope.section(
     items: List<CatalogItem<Cosmetic>>,
     statusOf: (CatalogItem<Cosmetic>) -> TileStatus,
     onItemClick: (Cosmetic) -> Unit,
+    onPreviewClick: (SoundSkin) -> Unit,
     titleModifier: Modifier = Modifier,
 ) {
     item(key = title, span = { GridItemSpan(maxLineSpan) }) {
@@ -110,6 +129,7 @@ private fun LazyGridScope.section(
             cosmetic = item.cosmetic,
             status = statusOf(item),
             onClick = { onItemClick(item.cosmetic) },
+            onPreviewClick = onPreviewClick,
             modifier = Modifier.padding(bottom = RowGap),
         )
     }
@@ -120,6 +140,7 @@ private fun CosmeticTile(
     cosmetic: Cosmetic,
     status: TileStatus,
     onClick: () -> Unit,
+    onPreviewClick: (SoundSkin) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -128,7 +149,7 @@ private fun CosmeticTile(
             .clickable(enabled = status.isClickable, role = Role.Button, onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Swatch(cosmetic = cosmetic, status = status)
+        Swatch(cosmetic = cosmetic, status = status, onPreviewClick = onPreviewClick)
         Text(
             text = stringResource(cosmetic.displayName),
             modifier = Modifier.padding(top = 8.dp),
@@ -139,23 +160,29 @@ private fun CosmeticTile(
     }
 }
 
-/** Muestra del artículo: un color liso o el dibujo del sushi. */
+/** Muestra del artículo: un color liso, el dibujo del sushi o el icono del sonido. */
 @Composable
-private fun Swatch(cosmetic: Cosmetic, status: TileStatus) {
+private fun Swatch(cosmetic: Cosmetic, status: TileStatus, onPreviewClick: (SoundSkin) -> Unit) {
     val colors = MaterialTheme.colorScheme
     val look = when (cosmetic) {
         is BackgroundSkin -> Modifier.aspectRatio(108f / 84f).background(cosmetic.color, TileShape)
-        is SushiSkin -> Modifier.aspectRatio(1f).background(colors.surfaceVariant, TileShape)
+        is SushiSkin, is SoundSkin -> Modifier.aspectRatio(1f).background(colors.surfaceVariant, TileShape)
     }
     Box(
         modifier = Modifier.fillMaxWidth().then(look).clip(TileShape),
         contentAlignment = Alignment.Center,
     ) {
-        if (cosmetic is SushiSkin) {
-            Image(
+        when (cosmetic) {
+            is BackgroundSkin -> Unit
+            is SushiSkin -> Image(
                 painter = painterResource(cosmetic.drawable),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(fraction = 87f / 108f),
+            )
+            is SoundSkin -> Icon(
+                painter = painterResource(cosmetic.icon),
+                contentDescription = null,
+                modifier = Modifier.padding(SoundIconPadding).size(44.dp),
             )
         }
         when (status) {
@@ -165,13 +192,24 @@ private fun Swatch(cosmetic: Cosmetic, status: TileStatus) {
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_check),
-                    contentDescription = null,
-                    modifier = Modifier.size(36.dp),
+                    contentDescription = stringResource(R.string.item_unlocked),
+                    modifier = Modifier
+                        .padding(if (cosmetic is SoundSkin) SoundIconPadding else PaddingValues())
+                        .size(36.dp),
                     tint = colors.surface,
                 )
             }
             TileStatus.InUse -> Box(Modifier.fillMaxSize().border(4.dp, colors.primary, TileShape))
             is TileStatus.ForSale, TileStatus.Usable -> Unit
+        }
+        if (cosmetic is SoundSkin) {
+            AppIconButton(
+                icon = R.drawable.ic_play,
+                contentDescription = stringResource(R.string.item_listen, stringResource(cosmetic.displayName)),
+                onClick = { onPreviewClick(cosmetic) },
+                modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp).size(40.dp),
+                iconSize = 18.dp,
+            )
         }
     }
 }
@@ -182,13 +220,7 @@ private fun StatusLabel(status: TileStatus) {
     val style = MaterialTheme.typography.labelMedium
     when (status) {
         is TileStatus.ForSale -> CoinAmount(amount = status.price, iconSize = 18.dp, gap = 5.dp, style = style)
-        TileStatus.Unlocked -> Text(
-            text = stringResource(R.string.item_unlocked),
-            color = colors.onSurfaceVariant,
-            style = style,
-            maxLines = 1,
-        )
-        TileStatus.Usable -> Text(
+        TileStatus.Unlocked, TileStatus.Usable -> Text(
             text = stringResource(R.string.item_use),
             color = colors.onSurfaceVariant,
             style = style,

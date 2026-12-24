@@ -1,15 +1,20 @@
 package com.contadorsushis.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import com.contadorsushis.MainActivity
 import org.junit.Rule
 import org.junit.Test
@@ -93,12 +98,12 @@ class AppFlowTest {
 
     @Test
     fun `comprar en la tienda y usarlo desde el inventario`() {
-        tapSushi(times = 6)
+        earnCoins(26)
         tap("Tienda")
         waitFor(hasText("Yuzu"))
 
         tapText("Ramune")
-        waitFor(hasText("Te faltan 4 monedas"))
+        waitFor(hasText("Te faltan 24 monedas"))
 
         tapText("Yuzu")
         waitFor(hasContentDescription("1 moneda"))
@@ -112,6 +117,60 @@ class AppFlowTest {
 
         tap("Volver")
         waitFor(hasContentDescription("Restar 1 sushi"))
+    }
+
+    @Test
+    fun `en la tienda, comprar no pone en uso y tocar lo comprado sí`() {
+        earnCoins(25)
+        tap("Tienda")
+        waitFor(hasText("Wasabi") and hasText("En uso"))
+
+        tapText("Yuzu")
+        waitFor(hasText("Yuzu") and hasText("Usar"))
+        compose.onNode(hasText("Wasabi") and hasText("En uso")).assertExists()
+
+        tapText("Yuzu")
+        waitFor(hasText("Yuzu") and hasText("En uso"))
+        compose.onNode(hasText("Wasabi") and hasText("Usar")).assertExists()
+        compose.onNodeWithContentDescription("0 monedas").assertExists()
+    }
+
+    @Test
+    fun `comprar un sonido y ponerlo en uso`() {
+        earnCoins(40)
+        tap("Tienda")
+        waitFor(hasScrollToNodeAction())
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Cuenco"))
+
+        tap("Escuchar Gota")
+        compose.onNode(hasText("Gota") and hasContentDescription("40 monedas")).assertExists()
+
+        tapText("Gota")
+        waitFor(hasText("Gota") and hasText("Usar"))
+        tapText("Gota")
+        waitFor(hasText("Gota") and hasText("En uso"))
+    }
+
+    @Test
+    fun `la guía desaparece con el primer toque y no vuelve al reiniciar`() {
+        waitFor(hasText(HINT))
+        tapSushi(times = 1)
+        waitUntilGone(hasText(HINT))
+
+        resetCounter()
+        compose.onNodeWithText(HINT).assertDoesNotExist()
+    }
+
+    @Test
+    fun `el volumen al mínimo cambia el icono y se recuerda`() {
+        waitFor(hasContentDescription("Ajustar volumen"))
+        tap("Ajustar volumen")
+        waitFor(hasContentDescription("Volumen"))
+        button("Volumen").performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+        waitFor(hasContentDescription("Ajustar volumen, en silencio"))
+
+        compose.activityRule.scenario.recreate()
+        waitFor(hasContentDescription("Ajustar volumen, en silencio"))
     }
 
     @Test
@@ -129,6 +188,16 @@ class AppFlowTest {
         waitFor(hasText("${from + index + 1}"))
     }
 
+    /** Toques seguidos, sin esperar a que se guarde cada uno. */
+    private fun earnCoins(amount: Int) {
+        val sushi = SemanticsMatcher("sushi") {
+            it.config.getOrNull(SemanticsActions.OnClick)?.label == "Sumar 1 sushi"
+        }
+        waitFor(sushi)
+        repeat(amount) { compose.onNode(sushi).performClick() }
+        waitFor(hasContentDescription("$amount monedas"))
+    }
+
     private fun resetCounter() {
         tap("Reiniciar contador")
         waitFor(hasText("Sí"))
@@ -143,6 +212,8 @@ class AppFlowTest {
     private fun waitUntilGone(matcher: SemanticsMatcher) = compose.waitUntilDoesNotExist(matcher, TIMEOUT)
 
     private companion object {
-        const val TIMEOUT = 5_000L
+        // La primera prueba carga Android entero, y eso puede tardar en una computadora ocupada.
+        const val TIMEOUT = 20_000L
+        const val HINT = "¡Toca el sushi!"
     }
 }

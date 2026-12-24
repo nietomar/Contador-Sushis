@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import com.contadorsushis.R
 import com.contadorsushis.domain.model.BackgroundSkin
 import com.contadorsushis.domain.model.Cosmetic
+import com.contadorsushis.domain.model.SoundSkin
 import com.contadorsushis.domain.model.SushiSkin
 
 // Traduce cada artículo del dominio a lo que se ve en pantalla. Los `when` no llevan `else`
@@ -32,6 +33,17 @@ val SushiSkin.drawable: Int
         SushiSkin.IKURA -> R.drawable.sushi_ikura
     }
 
+@get:DrawableRes
+val SoundSkin.icon: Int
+    get() = when (this) {
+        SoundSkin.BURBUJA -> R.drawable.ic_sound_burbuja
+        SoundSkin.GOTA -> R.drawable.ic_sound_gota
+        SoundSkin.TECLADO -> R.drawable.ic_sound_teclado
+        SoundSkin.MADERA -> R.drawable.ic_sound_madera
+        SoundSkin.CRUJIENTE -> R.drawable.ic_sound_crujiente
+        SoundSkin.CUENCO -> R.drawable.ic_sound_cuenco
+    }
+
 @get:StringRes
 val Cosmetic.displayName: Int
     get() = when (this) {
@@ -47,4 +59,10 @@ val Cosmetic.displayName: Int
         SushiSkin.ATUN -> R.string.sushi_atun
         SushiSkin.AGUACATE -> R.string.sushi_aguacate
         SushiSkin.IKURA -> R.string.sushi_ikura
+        SoundSkin.BURBUJA -> R.string.sound_burbuja
+        SoundSkin.GOTA -> R.string.sound_gota
+        SoundSkin.TECLADO -> R.string.sound_teclado
+        SoundSkin.MADERA -> R.string.sound_madera
+        SoundSkin.CRUJIENTE -> R.string.sound_crujiente
+        SoundSkin.CUENCO -> R.string.sound_cuenco
     }

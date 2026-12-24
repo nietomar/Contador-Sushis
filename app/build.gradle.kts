@@ -101,6 +101,9 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
+    // Ajustes
+    implementation(libs.androidx.datastore.preferences)
+
     // Pruebas
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)

@@ -5,6 +5,7 @@ import com.contadorsushis.domain.model.Catalog
 import com.contadorsushis.domain.model.CatalogItem
 import com.contadorsushis.domain.model.Cosmetic
 import com.contadorsushis.domain.model.Equipment
+import com.contadorsushis.domain.model.SoundSkin
 import com.contadorsushis.domain.model.SushiSkin
 import com.contadorsushis.domain.repository.InventoryRepository
 import kotlinx.coroutines.flow.Flow
@@ -20,6 +21,7 @@ class ObserveCatalogUseCase @Inject constructor(
             Catalog(
                 backgrounds = BackgroundSkin.entries.map { it.toCatalogItem(unlocked, equipment) },
                 sushis = SushiSkin.entries.map { it.toCatalogItem(unlocked, equipment) },
+                sounds = SoundSkin.entries.map { it.toCatalogItem(unlocked, equipment) },
             )
         }
 

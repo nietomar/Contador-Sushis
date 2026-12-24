@@ -4,12 +4,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import com.contadorsushis.domain.model.BackgroundSkin
 import com.contadorsushis.domain.model.Catalog
 import com.contadorsushis.domain.model.CatalogItem
 import com.contadorsushis.domain.model.Equipment
 import com.contadorsushis.domain.model.HistoryRecord
+import com.contadorsushis.domain.model.SoundSkin
 import com.contadorsushis.domain.model.SushiSkin
 import com.contadorsushis.ui.coins.CoinsScreen
 import com.contadorsushis.ui.counter.CounterScreen
@@ -47,6 +54,7 @@ class ScreenshotTest {
     private val catalog = Catalog(
         backgrounds = BackgroundSkin.entries.map { CatalogItem(it, it.isFree, equipment.isUsing(it)) },
         sushis = SushiSkin.entries.map { CatalogItem(it, it.isFree, equipment.isUsing(it)) },
+        sounds = SoundSkin.entries.map { CatalogItem(it, it.isFree || it == SoundSkin.GOTA, equipment.isUsing(it)) },
     )
     private val record24 = HistoryRecord(2, 24, LocalDate.of(2025, 11, 7))
     private val record31 = HistoryRecord(1, 31, LocalDate.of(2024, 7, 6))
@@ -54,6 +62,36 @@ class ScreenshotTest {
 
     @Test
     fun contador_en_0() = capture("contador_en_0") { Counter(CounterUiState(false, count = 0, coins = 7)) }
+
+    @Test
+    fun contador_primera_vez() = capture("contador_primera_vez") {
+        Counter(CounterUiState(false, isTapHintVisible = true))
+    }
+
+    @Test
+    fun contador_volumen() = capture(
+        name = "contador_volumen",
+        prepare = { compose.onNodeWithContentDescription("Ajustar volumen").performClick() },
+    ) { Counter(CounterUiState(false, count = 3, coins = 10)) }
+
+    @Test
+    fun contador_en_silencio() = capture("contador_en_silencio") {
+        Counter(CounterUiState(false, count = 3, coins = 10, volume = 0f))
+    }
+
+    @Test
+    fun contador_moneda_en_vuelo() {
+        var coins by mutableIntStateOf(7)
+        capture(
+            name = "contador_moneda_en_vuelo",
+            prepare = {
+                compose.mainClock.autoAdvance = false
+                coins = 8
+                Snapshot.sendApplyNotifications()
+                compose.mainClock.advanceTimeBy(330)
+            },
+        ) { Counter(CounterUiState(false, count = 4, coins = coins)) }
+    }
 
     @Test
     fun contador_con_record() = capture("contador_con_record") {
@@ -77,14 +115,15 @@ class ScreenshotTest {
     }
 
     @Test
-    @Config(qualifiers = "w390dp-h968dp-xhdpi")
+    @Config(qualifiers = "w390dp-h1360dp-xhdpi")
     fun tienda() = capture("tienda") {
-        StoreScreen(StoreUiState(false, 7, catalog), SnackbarHostState(), {}, {}, {})
+        StoreScreen(StoreUiState(false, 7, catalog), SnackbarHostState(), {}, {}, {}, {})
     }
 
     @Test
+    @Config(qualifiers = "w390dp-h900dp-xhdpi")
     fun inventario() = capture("inventario") {
-        InventoryScreen(InventoryUiState(false, 7, catalog.onlyUnlocked()), {}, {}, {})
+        InventoryScreen(InventoryUiState(false, 7, catalog.onlyUnlocked()), {}, {}, {}, {})
     }
 
     @Test
@@ -112,7 +151,7 @@ class ScreenshotTest {
     }
 
     @Composable
-    private fun Counter(state: CounterUiState) = CounterScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {})
+    private fun Counter(state: CounterUiState) = CounterScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 
     @Composable
     private fun History(state: HistoryUiState) {
@@ -123,6 +162,7 @@ class ScreenshotTest {
     private fun capture(
         name: String,
         background: BackgroundSkin = BackgroundSkin.WASABI,
+        prepare: () -> Unit = {},
         content: @Composable () -> Unit,
     ) {
         compose.setContent {
@@ -130,6 +170,8 @@ class ScreenshotTest {
                 Surface(color = MaterialTheme.colorScheme.background, content = content)
             }
         }
+        compose.waitForIdle()
+        prepare()
         compose.waitForIdle()
         captureScreenRoboImage("src/test/screenshots/$name.png")
     }

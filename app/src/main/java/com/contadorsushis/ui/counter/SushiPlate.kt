@@ -47,6 +47,7 @@ fun SushiPlate(
     isNewRecord: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isTapHintVisible: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -104,5 +105,6 @@ fun SushiPlate(
                 modifier = Modifier.offset(x = 84.dp * scale, y = 286.dp * scale),
             )
         }
+        if (isTapHintVisible) TapHint(modifier = Modifier.matchParentSize(), scale = scale)
     }
 }

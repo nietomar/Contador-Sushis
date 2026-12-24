@@ -3,6 +3,15 @@ out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
+*.iml
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/deploymentTargetSelector.xml
+.idea/deploymentTargetDropDown.xml
+.idea/deviceManager.xml
+.idea/androidTestResultsUserPreferences.xml
+
 ### Kotlin ###
 .kotlin
 
@@ -31,6 +40,14 @@ bin/
 ### Mac OS ###
 .DS_Store
 
+### Windows ###
+Thumbs.db
+Desktop.ini
+
+### Python (tools/) ###
+__pycache__/
+.venv/
+
 ### Android / Gradle ###
 .gradle/
 build/
@@ -40,5 +57,24 @@ captures/
 .cxx/
 *.apk
 *.aab
+output-metadata.json
+app/debug/
+app/release/
+
+# Firmas y claves: nunca deben subirse
 *.jks
 *.keystore
+*.p12
+keystore.properties
+secrets.properties
+.env
+
+# Volcados de memoria y registros
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+*.log
+
+# Diferencias que deja verifyRoborazziDebug cuando una pantalla cambia
+app/src/test/screenshots/*_actual.png
+app/src/test/screenshots/*_compare.png

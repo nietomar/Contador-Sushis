@@ -11,9 +11,11 @@ data class CatalogItem<out T : Cosmetic>(
 data class Catalog(
     val backgrounds: List<CatalogItem<BackgroundSkin>> = emptyList(),
     val sushis: List<CatalogItem<SushiSkin>> = emptyList(),
+    val sounds: List<CatalogItem<SoundSkin>> = emptyList(),
 ) {
     fun onlyUnlocked(): Catalog = Catalog(
         backgrounds = backgrounds.filter { it.isUnlocked },
         sushis = sushis.filter { it.isUnlocked },
+        sounds = sounds.filter { it.isUnlocked },
     )
 }

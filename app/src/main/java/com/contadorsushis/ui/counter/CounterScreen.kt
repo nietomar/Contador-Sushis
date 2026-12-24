@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -17,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -48,6 +50,7 @@ fun CounterRoot(
     CounterScreen(
         uiState = uiState,
         onSushiClick = viewModel::onSushiClick,
+        onVolumeChange = viewModel::onVolumeChange,
         onSubtractClick = viewModel::onSubtractClick,
         onResetClick = viewModel::onResetClick,
         onResetConfirm = viewModel::onResetConfirm,
@@ -64,6 +67,7 @@ fun CounterRoot(
 fun CounterScreen(
     uiState: CounterUiState,
     onSushiClick: () -> Unit,
+    onVolumeChange: (Float) -> Unit,
     onSubtractClick: () -> Unit,
     onResetClick: () -> Unit,
     onResetConfirm: () -> Unit,
@@ -73,6 +77,8 @@ fun CounterScreen(
     onStoreClick: () -> Unit,
     onInventoryClick: () -> Unit,
 ) {
+    val coinFlight = rememberCoinFlightState(uiState.coins)
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -80,8 +86,18 @@ fun CounterScreen(
             .padding(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            CoinPill(coins = uiState.coins, onClick = onCoinsClick)
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            CoinPill(
+                coins = coinFlight.displayedCoins,
+                onClick = onCoinsClick,
+                modifier = Modifier.graphicsLayer {
+                    scaleX = coinFlight.pillScale.value
+                    scaleY = coinFlight.pillScale.value
+                },
+                iconModifier = Modifier.coinFlightDestination(coinFlight),
+            )
+            Spacer(Modifier.weight(1f))
+            VolumeControl(volume = uiState.volume, onVolumeChange = onVolumeChange)
             AppIconButton(
                 icon = R.drawable.ic_history,
                 contentDescription = stringResource(R.string.history_title),
@@ -98,7 +114,8 @@ fun CounterScreen(
                 sushi = uiState.sushi,
                 isNewRecord = uiState.isNewRecord,
                 onClick = onSushiClick,
-                modifier = Modifier.weight(1f, fill = false),
+                modifier = Modifier.weight(1f, fill = false).coinFlightOrigin(coinFlight),
+                isTapHintVisible = uiState.isTapHintVisible,
             )
             CounterActions(
                 enabled = uiState.canModify,
@@ -121,6 +138,8 @@ fun CounterScreen(
             )
         }
     }
+
+    CoinFlights(state = coinFlight, modifier = Modifier.fillMaxSize())
 
     if (uiState.isResetDialogVisible) {
         ConfirmDialog(
@@ -184,6 +203,7 @@ private fun CounterScreenPreview() {
             CounterScreen(
                 uiState = CounterUiState(isLoading = false, count = 32, coins = 8, isNewRecord = true),
                 onSushiClick = {},
+                onVolumeChange = {},
                 onSubtractClick = {},
                 onResetClick = {},
                 onResetConfirm = {},

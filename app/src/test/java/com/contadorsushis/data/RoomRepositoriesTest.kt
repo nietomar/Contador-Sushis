@@ -14,6 +14,7 @@ import com.contadorsushis.data.repository.RoomWalletRepository
 import com.contadorsushis.domain.model.BackgroundSkin
 import com.contadorsushis.domain.model.Counter
 import com.contadorsushis.domain.model.Equipment
+import com.contadorsushis.domain.model.SoundSkin
 import com.contadorsushis.domain.model.SushiSkin
 import com.contadorsushis.domain.usecase.IncrementCounterUseCase
 import com.contadorsushis.fake.fixedClock
@@ -77,7 +78,7 @@ class RoomRepositoriesTest {
     @Test
     fun `los artículos gratuitos vienen desbloqueados y las compras se suman`() = runBlocking {
         val repository = RoomInventoryRepository(database.inventoryDao())
-        val free = setOf(BackgroundSkin.WASABI, BackgroundSkin.JENGIBRE, SushiSkin.SALMON, SushiSkin.PEPINO)
+        val free = setOf(BackgroundSkin.WASABI, BackgroundSkin.JENGIBRE, SushiSkin.SALMON, SushiSkin.PEPINO, SoundSkin.BURBUJA)
         assertEquals(free, repository.unlocked.first())
 
         repository.unlock(BackgroundSkin.YUZU)
@@ -87,10 +88,10 @@ class RoomRepositoriesTest {
 
     @Test
     fun `un artículo guardado que ya no existe se cambia por el de fábrica`() = runBlocking {
-        database.inventoryDao().upsertEquipment(EquipmentEntity(backgroundId = "retirado", sushiId = "sushi_atun"))
+        database.inventoryDao().upsertEquipment(EquipmentEntity(backgroundId = "retirado", sushiId = "sushi_atun", soundId = "sound_gota"))
 
         assertEquals(
-            Equipment(BackgroundSkin.WASABI, SushiSkin.ATUN),
+            Equipment(BackgroundSkin.WASABI, SushiSkin.ATUN, SoundSkin.GOTA),
             RoomInventoryRepository(database.inventoryDao()).equipment.first(),
         )
     }

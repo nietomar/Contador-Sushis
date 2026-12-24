@@ -10,6 +10,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.contadorsushis.R
 import com.contadorsushis.domain.model.Cosmetic
+import com.contadorsushis.domain.model.SoundSkin
 import com.contadorsushis.ui.component.CatalogGrid
 import com.contadorsushis.ui.component.ShopSection
 import com.contadorsushis.ui.component.ShopTab
@@ -42,6 +43,7 @@ fun StoreRoot(
         uiState = uiState,
         snackbarHostState = snackbarHostState,
         onItemClick = viewModel::onItemClick,
+        onPreviewClick = viewModel::onPreviewClick,
         onTabClick = onTabClick,
         onBack = onBack,
     )
@@ -52,6 +54,7 @@ fun StoreScreen(
     uiState: StoreUiState,
     snackbarHostState: SnackbarHostState,
     onItemClick: (Cosmetic) -> Unit,
+    onPreviewClick: (SoundSkin) -> Unit,
     onTabClick: (ShopTab) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -64,8 +67,15 @@ fun StoreScreen(
     ) {
         CatalogGrid(
             catalog = uiState.catalog,
-            statusOf = { if (it.isUnlocked) TileStatus.Unlocked else TileStatus.ForSale(it.cosmetic.price) },
+            statusOf = {
+                when {
+                    it.isInUse -> TileStatus.InUse
+                    it.isUnlocked -> TileStatus.Unlocked
+                    else -> TileStatus.ForSale(it.cosmetic.price)
+                }
+            },
             onItemClick = onItemClick,
+            onPreviewClick = onPreviewClick,
         )
     }
 }

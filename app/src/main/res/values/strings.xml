@@ -16,11 +16,17 @@
 
     <!-- Contador -->
     <string name="counter_add">Sumar 1 sushi</string>
+    <string name="counter_tap_hint">¡Toca el sushi!</string>
     <string name="counter_subtract">−1</string>
     <string name="counter_subtract_description">Restar 1 sushi</string>
     <string name="counter_reset">Reiniciar contador</string>
     <string name="counter_reset_title">¿Estás seguro de que quieres reiniciar el contador?</string>
     <string name="counter_reset_message">Tu cuenta actual se guardará en el historial.</string>
+
+    <!-- Volumen -->
+    <string name="volume_button">Ajustar volumen</string>
+    <string name="volume_button_muted">Ajustar volumen, en silencio</string>
+    <string name="volume_slider">Volumen</string>
 
     <!-- Historial -->
     <string name="history_title">Historial</string>
@@ -47,6 +53,8 @@
     <string name="coins_coming_soon">Próximamente</string>
     <string name="catalog_backgrounds">Colores de fondo</string>
     <string name="catalog_sushis">Sushis</string>
+    <string name="catalog_sounds">Sonidos</string>
+    <string name="item_listen">Escuchar %1$s</string>
     <string name="item_unlocked">Desbloqueado</string>
     <string name="item_use">Usar</string>
     <string name="item_in_use">En uso</string>
@@ -69,4 +77,10 @@
     <string name="sushi_atun">Atún</string>
     <string name="sushi_aguacate">Aguacate</string>
     <string name="sushi_ikura">Ikura</string>
+    <string name="sound_burbuja">Burbuja</string>
+    <string name="sound_gota">Gota</string>
+    <string name="sound_teclado">Teclado</string>
+    <string name="sound_madera">Madera</string>
+    <string name="sound_crujiente">Crujiente</string>
+    <string name="sound_cuenco">Cuenco</string>
 </resources>

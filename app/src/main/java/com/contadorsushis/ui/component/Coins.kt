@@ -22,9 +22,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.contadorsushis.R
 
-/** Píldora con el saldo. Sin [onClick] es solo informativa. */
+/** Píldora con el saldo. Sin [onClick] es solo informativa. [iconModifier] se aplica a la moneda. */
 @Composable
-fun CoinPill(coins: Int, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+fun CoinPill(
+    coins: Int,
+    modifier: Modifier = Modifier,
+    iconModifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+) {
     val content = @Composable {
         CoinAmount(
             amount = coins,
@@ -32,6 +37,7 @@ fun CoinPill(coins: Int, modifier: Modifier = Modifier, onClick: (() -> Unit)? =
             gap = 8.dp,
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(start = 10.dp, end = 18.dp),
+            iconModifier = iconModifier,
         )
     }
     if (onClick != null) {
@@ -49,6 +55,7 @@ fun CoinAmount(
     gap: Dp,
     style: TextStyle,
     modifier: Modifier = Modifier,
+    iconModifier: Modifier = Modifier,
 ) {
     val description = pluralStringResource(R.plurals.coins_description, amount, amount)
     Row(
@@ -59,7 +66,7 @@ fun CoinAmount(
         Image(
             painter = painterResource(R.drawable.ic_coin),
             contentDescription = null,
-            modifier = Modifier.size(iconSize),
+            modifier = iconModifier.size(iconSize),
         )
         Text(text = amount.toString(), style = style)
     }

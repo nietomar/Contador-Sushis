@@ -1,5 +1,6 @@
 package com.contadorsushis.data.local
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
@@ -21,7 +22,9 @@ import com.contadorsushis.data.local.entity.WalletEntity
         UnlockedItemEntity::class,
         HistoryRecordEntity::class,
     ],
-    version = 1,
+    version = 2,
+    // Room compara los esquemas guardados en `app/schemas` y escribe solo la migración.
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
 )
 @TypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase() {
